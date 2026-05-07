@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTrack — Personal Finance</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ==================== LOADING SCREEN ==================== -->
+<div id="loading-screen" class="loading-screen">
+  <div class="loading-content">
+    <div class="loading-logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">FinTrack</span>
+    </div>
+    <div class="loading-bar-wrap">
+      <div class="loading-bar"></div>
+    </div>
+    <p class="loading-hint">Memuat data keuangan Anda...</p>
+  </div>
+</div>
+
+<!-- ==================== SIDEBAR ==================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-name">FinTrack</span>
+    </div>
+    <button class="sidebar-close" id="sidebar-close" aria-label="Tutup menu">✕</button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Menu Utama</div>
+    <a href="#" class="nav-item active" data-page="dashboard">
+      <span class="nav-icon">⬡</span>
+      <span class="nav-label">Dashboard</span>
+    </a>
+    <a href="#" class="nav-item" data-page="transactions">
+      <span class="nav-icon">⇄</span>
+      <span class="nav-label">Transaksi</span>
+    </a>
+    <a href="#" class="nav-item" data-page="savings">
+      <span class="nav-icon">◎</span>
+      <span class="nav-label">Target Tabungan</span>
+    </a>
+    <a href="#" class="nav-item" data-page="reports">
+      <span class="nav-icon">▦</span>
+      <span class="nav-label">Laporan</span>
+    </a>
+
+    <div class="nav-section-label">Pengaturan</div>
+    <a href="#" class="nav-item" data-page="settings">
+      <span class="nav-icon">⚙</span>
+      <span class="nav-label">Pengaturan</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar">A</div>
+      <div class="user-info">
+        <div class="user-name">Akun Saya</div>
+        <div class="user-plan">Personal Free</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ==================== OVERLAY ==================== -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- ==================== MAIN WRAPPER ==================== -->
+<div class="main-wrapper" id="main-wrapper">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button class="hamburger" id="hamburger" aria-label="Buka menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="topbar-title" id="topbar-title">Dashboard</div>
+    <div class="topbar-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Ganti tema" title="Ganti Tema">
+        <span class="theme-icon" id="theme-icon">☀</span>
+      </button>
+      <button class="btn-add-top" id="btn-add-top">+ Transaksi</button>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE: DASHBOARD ==================== -->
+  <main class="page active" id="page-dashboard">
+
+    <!-- GREETING -->
+    <div class="page-greeting">
+      <div>
+        <h1 class="greeting-text" id="greeting-text">Selamat Datang 👋</h1>
+        <p class="greeting-sub" id="greeting-date"></p>
+      </div>
+      <div class="greeting-badge">
+        <span>● Live</span>
+      </div>
+    </div>
+
+    <!-- BALANCE HERO CARD -->
+    <div class="balance-hero">
+      <div class="balance-card glass-card">
+        <div class="balance-label">Total Saldo</div>
+        <div class="balance-amount" id="total-balance">Rp 0</div>
+        <div class="balance-meta">
+          <span class="balance-change positive" id="balance-change">+0% bulan ini</span>
+        </div>
+        <div class="balance-decoration">
+          <div class="deco-circle c1"></div>
+          <div class="deco-circle c2"></div>
+          <div class="deco-circle c3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="stats-row">
+      <div class="stat-card glass-card income-card">
+        <div class="stat-header">
+          <span class="stat-icon">↑</span>
+          <span class="stat-label">Pemasukan</span>
+        </div>
+        <div class="stat-amount" id="total-income">Rp 0</div>
+        <div class="stat-bar">
+          <div class="stat-bar-fill income-fill" id="income-bar" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="stat-card glass-card expense-card">
+        <div class="stat-header">
+          <span class="stat-icon">↓</span>
+          <span class="stat-label">Pengeluaran</span>
+        </div>
+        <div class="stat-amount" id="total-expense">Rp 0</div>
+        <div class="stat-bar">
+          <div class="stat-bar-fill expense-fill" id="expense-bar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASHFLOW CHART -->
+    <div class="chart-section glass-card">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Cashflow 6 Bulan</h3>
+          <p class="chart-sub">Pemasukan vs Pengeluaran</p>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-dot income-dot"></span><span>Masuk</span>
+          <span class="legend-dot expense-dot"></span><span>Keluar</span>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap">
+        <canvas id="cashflow-chart"></canvas>
+        <div class="chart-empty" id="chart-empty">
+          <span class="chart-empty-icon">▦</span>
+          <p>Belum ada data grafik</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY BREAKDOWN -->
+    <div class="category-section glass-card">
+      <div class="section-header">
+        <h3>Pengeluaran per Kategori</h3>
+        <span class="section-badge" id="cat-month-label">Bulan ini</span>
+      </div>
+      <div class="category-list" id="category-list">
+        <div class="empty-state">
+          <div class="empty-icon">◎</div>
+          <p>Belum ada transaksi</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT TRANSACTIONS -->
+    <div class="recent-section glass-card">
+      <div class="section-header">
+        <h3>Transaksi Terbaru</h3>
+        <a href="#" class="see-all" data-page="transactions">Lihat Semua →</a>
+      </div>
+      <div id="recent-list">
+        <div class="empty-state">
+          <div class="empty-icon">⇄</div>
+          <p>Belum ada transaksi</p>
+          <button class="btn-empty" id="btn-empty-add">+ Tambah Pertama</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== PAGE: TRANSAKSI ==================== -->
+  <main class="page" id="page-transactions">
+    <div class="page-header-row">
+      <h2 class="page-title">Semua Transaksi</h2>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar glass-card">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="search-input" class="search-input" placeholder="Cari transaksi..." />
+      </div>
+      <div class="filter-controls">
+        <select id="filter-type" class="filter-select">
+          <option value="all">Semua Tipe</option>
+          <option value="income">Pemasukan</option>
+          <option value="expense">Pengeluaran</option>
+        </select>
+        <select id="filter-cat" class="filter-select">
+          <option value="all">Semua Kategori</option>
+        </select>
+        <input type="month" id="filter-month" class="filter-select" />
+        <button class="btn-reset-filter" id="btn-reset-filter">✕ Reset</button>
+      </div>
+    </div>
+
+    <!-- TRANSACTION LIST -->
+    <div class="transaction-list-wrap" id="transaction-list-wrap">
+      <div class="empty-state">
+        <div class="empty-icon">⇄</div>
+        <p>Belum ada transaksi</p>
+        <button class="btn-empty" id="btn-empty-add2">+ Tambah Transaksi</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE: TABUNGAN ==================== -->
+  <main class="page" id="page-savings">
+    <div class="page-header-row">
+      <h2 class="page-title">Target Tabungan</h2>
+      <button class="btn-primary" id="btn-add-saving">+ Target Baru</button>
+    </div>
+    <div class="savings-grid" id="savings-grid">
+      <div class="empty-state full-empty">
+        <div class="empty-icon">◎</div>
+        <p>Belum ada target tabungan</p>
+        <button class="btn-empty" id="btn-empty-saving">+ Buat Target</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE: LAPORAN ==================== -->
+  <main class="page" id="page-reports">
+    <div class="page-header-row">
+      <h2 class="page-title">Laporan Keuangan</h2>
+      <select id="report-period" class="filter-select">
+        <option value="3">3 Bulan</option>
+        <option value="6" selected>6 Bulan</option>
+        <option value="12">12 Bulan</option>
+      </select>
+    </div>
+
+    <div class="report-grid">
+      <div class="glass-card report-summary">
+        <div class="report-stat">
+          <span class="rs-label">Total Pemasukan</span>
+          <span class="rs-val income-text" id="rpt-income">Rp 0</span>
+        </div>
+        <div class="report-divider"></div>
+        <div class="report-stat">
+          <span class="rs-label">Total Pengeluaran</span>
+          <span class="rs-val expense-text" id="rpt-expense">Rp 0</span>
+        </div>
+        <div class="report-divider"></div>
+        <div class="report-stat">
+          <span class="rs-label">Net Cashflow</span>
+          <span class="rs-val" id="rpt-net">Rp 0</span>
+        </div>
+        <div class="report-divider"></div>
+        <div class="report-stat">
+          <span class="rs-label">Rata-rata Pengeluaran/Bulan</span>
+          <span class="rs-val expense-text" id="rpt-avg">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <h3 class="chart-title" style="margin-bottom:1rem">Tren Pengeluaran</h3>
+        <div class="chart-canvas-wrap">
+          <canvas id="report-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATA TOOLS -->
+    <div class="glass-card data-tools">
+      <h3>Kelola Data</h3>
+      <p class="data-tools-desc">Export atau import data keuangan Anda</p>
+      <div class="data-tools-actions">
+        <button class="btn-tool export-btn" id="btn-export">
+          <span>↑</span> Export JSON
+        </button>
+        <label class="btn-tool import-btn">
+          <span>↓</span> Import JSON
+          <input type="file" id="import-file" accept=".json" hidden />
+        </label>
+        <button class="btn-tool danger-btn" id="btn-clear-data">
+          <span>⚠</span> Hapus Semua Data
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE: SETTINGS ==================== -->
+  <main class="page" id="page-settings">
+    <div class="page-header-row">
+      <h2 class="page-title">Pengaturan</h2>
+    </div>
+    <div class="settings-grid">
+      <div class="glass-card settings-card">
+        <h3>Tampilan</h3>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Mode Gelap</div>
+            <div class="setting-desc">Aktifkan tampilan dark mode</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="dark-mode-toggle" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Nama Pengguna</div>
+            <div class="setting-desc">Nama yang ditampilkan di dashboard</div>
+          </div>
+        </div>
+        <input type="text" id="username-input" class="settings-input" placeholder="Nama Anda..." value="" />
+        <button class="btn-primary" id="btn-save-username" style="margin-top:0.75rem">Simpan Nama</button>
+      </div>
+
+      <div class="glass-card settings-card">
+        <h3>Kategori</h3>
+        <p class="setting-desc">Kelola kategori transaksi Anda</p>
+        <div class="cat-manage-list" id="cat-manage-list"></div>
+        <div class="cat-add-row">
+          <input type="text" id="new-cat-name" class="settings-input" placeholder="Nama kategori baru..." />
+          <select id="new-cat-type" class="filter-select">
+            <option value="expense">Pengeluaran</option>
+            <option value="income">Pemasukan</option>
+          </select>
+          <button class="btn-primary" id="btn-add-cat">Tambah</button>
+        </div>
+      </div>
+
+      <div class="glass-card settings-card about-card">
+        <h3>Tentang FinTrack</h3>
+        <div class="about-logo">◈</div>
+        <p class="about-version">Versi 1.0.0</p>
+        <p class="about-desc">Aplikasi pencatatan keuangan pribadi yang modern, cepat, dan aman. Semua data disimpan di perangkat Anda.</p>
+        <div class="about-tech">
+          <span>Pure HTML</span>
+          <span>Pure CSS</span>
+          <span>Pure JS</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</div><!-- end main-wrapper -->
+
+<!-- ==================== MODAL: TAMBAH/EDIT TRANSAKSI ==================== -->
+<div class="modal-overlay" id="modal-transaction">
+  <div class="modal glass-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-title">Tambah Transaksi</h2>
+      <button class="modal-close" id="modal-close" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- TYPE TOGGLE -->
+      <div class="type-toggle">
+        <button class="type-btn active" data-type="income" id="type-income">↑ Pemasukan</button>
+        <button class="type-btn" data-type="expense" id="type-expense">↓ Pengeluaran</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Jumlah (Rp) <span class="required">*</span></label>
+        <div class="input-wrap">
+          <span class="input-prefix">Rp</span>
+          <input type="number" id="form-amount" class="form-input" placeholder="0" min="0" step="1000" />
+        </div>
+        <span class="form-error" id="err-amount"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Deskripsi <span class="required">*</span></label>
+        <input type="text" id="form-desc" class="form-input" placeholder="Contoh: Gaji bulanan..." maxlength="80" />
+        <span class="form-error" id="err-desc"></span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Kategori <span class="required">*</span></label>
+          <select id="form-cat" class="form-input form-select">
+            <option value="">Pilih kategori...</option>
+          </select>
+          <span class="form-error" id="err-cat"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tanggal <span class="required">*</span></label>
+          <input type="date" id="form-date" class="form-input" />
+          <span class="form-error" id="err-date"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Catatan (opsional)</label>
+        <textarea id="form-note" class="form-input form-textarea" placeholder="Catatan tambahan..." maxlength="200" rows="2"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="btn-cancel-modal">Batal</button>
+        <button class="btn-primary" id="btn-save-transaction">Simpan Transaksi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: TARGET TABUNGAN ==================== -->
+<div class="modal-overlay" id="modal-saving">
+  <div class="modal glass-modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-saving-title">Target Tabungan Baru</h2>
+      <button class="modal-close" id="modal-saving-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Nama Target <span class="required">*</span></label>
+        <input type="text" id="saving-name" class="form-input" placeholder="Contoh: Beli Laptop..." maxlength="50" />
+        <span class="form-error" id="err-saving-name"></span>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Target (Rp) <span class="required">*</span></label>
+          <input type="number" id="saving-target" class="form-input" placeholder="0" min="0" />
+          <span class="form-error" id="err-saving-target"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Terkumpul (Rp)</label>
+          <input type="number" id="saving-current" class="form-input" placeholder="0" min="0" value="0" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Deadline</label>
+        <input type="date" id="saving-deadline" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Emoji Ikon</label>
+        <div class="emoji-grid" id="emoji-grid">
+          <button class="emoji-btn active" data-emoji="🎯">🎯</button>
+          <button class="emoji-btn" data-emoji="🏠">🏠</button>
+          <button class="emoji-btn" data-emoji="✈️">✈️</button>
+          <button class="emoji-btn" data-emoji="💻">💻</button>
+          <button class="emoji-btn" data-emoji="🎓">🎓</button>
+          <button class="emoji-btn" data-emoji="🚗">🚗</button>
+          <button class="emoji-btn" data-emoji="💍">💍</button>
+          <button class="emoji-btn" data-emoji="📱">📱</button>
+          <button class="emoji-btn" data-emoji="🎮">🎮</button>
+          <button class="emoji-btn" data-emoji="🏋️">🏋️</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="btn-cancel-saving">Batal</button>
+        <button class="btn-primary" id="btn-save-saving">Simpan Target</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: KONFIRMASI HAPUS ==================== -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal glass-modal confirm-modal">
+    <div class="confirm-icon">⚠</div>
+    <h2 class="modal-title">Hapus Transaksi?</h2>
+    <p class="confirm-desc" id="confirm-desc">Aksi ini tidak dapat dibatalkan.</p>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="btn-cancel-confirm">Batal</button>
+      <button class="btn-danger" id="btn-do-confirm">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ==================== FAB ==================== -->
+<button class="fab" id="fab-add" aria-label="Tambah Transaksi">+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
